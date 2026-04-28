@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOIL Coffee House</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&family=Marck+Script&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --soil-dark: #090705;
+      --soil-deep: #161008;
+      --soil-brown: #2d1b0d;
+      --soil-warm: #633a1a;
+      --soil-amber: #b06b23;
+      --soil-gold: #d49842;
+      --soil-cream: #f2e2ce;
+      --soil-light: #faf4eb;
+      --soil-muted: #8e735b;
+      --font-display: 'Playfair Display', serif;
+      --font-body: 'Cormorant Garamond', serif;
+      --font-ui: 'DM Sans', sans-serif;
+      --font-hand: 'Marck Script', cursive;
+      --transition-slow: 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--soil-dark);
+      color: var(--soil-cream);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 1.2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(13, 10, 7, 0.95), transparent);
+      backdrop-filter: blur(2px);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: 0.3em;
+      color: var(--soil-gold);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--soil-cream);
+      text-decoration: none;
+      opacity: 0.75;
+      transition: opacity 0.3s, color 0.3s;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--soil-gold);
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('hero_coffee_cinematic_1777305523226.png') no-repeat center center;
+      background-size: cover;
+      filter: brightness(0.7) contrast(1.1);
+      transform: scale(1.1);
+      transition: transform var(--transition-slow);
+    }
+
+    .hero:hover .hero-bg {
+      transform: scale(1.05);
+    }
+
+    .sunlight {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 30%, rgba(255, 200, 100, 0.15) 0%, transparent 60%);
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .steam-container {
+      position: absolute;
+      bottom: 10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      height: 50vh;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 1;
+      mix-blend-mode: screen;
+    }
+
+    .hero-noise {
+      position: absolute;
+      inset: 0;
+      opacity: 0.05;
+      z-index: 4;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    .bulb-string {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      max-width: 900px;
+      padding: 2rem;
+      z-index: 10;
+      animation: fadeUp 1.4s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-hand);
+      font-size: 2.2rem;
+      color: var(--soil-gold);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 1.4s 0.2s ease both;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 12vw, 10rem);
+      font-weight: 700;
+      line-height: 0.85;
+      color: var(--soil-light);
+      letter-spacing: -0.04em;
+      animation: fadeUp 1.4s 0.3s ease both;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--soil-gold);
+      display: block;
+      font-size: 0.5em;
+      letter-spacing: 0.1em;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      color: var(--soil-cream);
+      margin-top: 1.5rem;
+      letter-spacing: 0.05em;
+      animation: fadeUp 1.4s 0.5s ease both;
+    }
+
+    .hero-cta {
+      margin-top: 3rem;
+      display: inline-flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 1.4s 0.7s ease both;
+    }
+
+    .btn-primary {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: var(--soil-amber);
+      color: var(--soil-dark);
+      border: none;
+      padding: 1rem 2.5rem;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      background: var(--soil-gold);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--soil-cream);
+      border: 1px solid rgba(245, 234, 216, 0.3);
+      padding: 1rem 2.5rem;
+      cursor: pointer;
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--soil-gold);
+      color: var(--soil-gold);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.4;
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 0.3;
+        transform: translateX(-50%) translateY(0)
+      }
+
+      50% {
+        opacity: 0.7;
+        transform: translateX(-50%) translateY(6px)
+      }
+    }
+
+    .scroll-indicator span {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--soil-cream);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--soil-cream), transparent);
+    }
+
+    /* DIVIDER */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 0 3rem;
+      margin: 0 auto;
+      max-width: 1100px;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(245, 234, 216, 0.1);
+    }
+
+    .divider-icon {
+      color: var(--soil-gold);
+      font-size: 1.2rem;
+    }
+
+    /* ABOUT */
+    .about {
+      padding: 8rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 50%, rgba(61, 35, 16, 0.4) 0%, transparent 70%);
+    }
+
+    .about-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-left {
+      position: relative;
+    }
+
+    .about-image-main {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: var(--soil-brown);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .about-image-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.85) saturate(0.9);
+    }
+
+    .about-image-float {
+      position: absolute;
+      bottom: -3rem;
+      right: -3rem;
+      width: 60%;
+      aspect-ratio: 1/1;
+      background: var(--soil-deep);
+      border: 8px solid var(--soil-dark);
+      overflow: hidden;
+      z-index: 2;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .about-image-float img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.8);
+    }
+
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--soil-brown) 0%, var(--soil-deep) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--soil-warm);
+      font-size: 3rem;
+    }
+
+    .year-badge {
+      position: absolute;
+      top: -1.5rem;
+      left: -1.5rem;
+      width: 80px;
+      height: 80px;
+      background: var(--soil-amber);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--soil-dark);
+    }
+
+    .year-badge span:first-child {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .year-badge span:last-child {
+      font-family: var(--font-ui);
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .about-right {
+      padding-left: 2rem;
+    }
+
+    .section-label {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--soil-gold);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background: var(--soil-gold);
+    }
+
+    .about-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--soil-light);
+      margin-bottom: 2rem;
+    }
+
+    .about-heading em {
+      font-style: italic;
+      color: var(--soil-gold);
+      font-family: var(--font-hand);
+      font-size: 0.9em;
+      vertical-align: middle;
+    }
+
+    .about-text {
+      font-family: var(--font-body);
+      font-size: 1.15rem;
+      line-height: 1.85;
+      color: var(--soil-muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .about-quote {
+      border-left: 2px solid var(--soil-amber);
+      padding-left: 1.5rem;
+      margin: 2rem 0;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--soil-cream);
+      line-height: 1.5;
+    }
+
+    .timeline {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .timeline-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--soil-amber);
+      flex-shrink: 0;
+      margin-top: 0.5rem;
+    }
+
+    .timeline-item p {
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      color: var(--soil-muted);
+      line-height: 1.5;
+    }
+
+    .timeline-item strong {
+      color: var(--soil-cream);
+      font-weight: 500;
+    }
+
+    /* GALLERY */
+    .gallery {
+      padding: 6rem 2rem;
+    }
+
+    .gallery-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .gallery-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--soil-light);
+      font-weight: 400;
+    }
+
+    .gallery-heading em {
+      font-style: italic;
+      color: var(--soil-gold);
+    }
+
+    .gallery-sub {
+      font-family: var(--font-body);
+      font-size: 1.25rem;
+      color: var(--soil-muted);
+      margin-top: 1rem;
+      font-style: italic;
+    }
+
+    .gallery-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto;
+      gap: 20px;
+    }
+
+    .g-item {
+      overflow: hidden;
+      background: var(--soil-deep);
+      position: relative;
+      border-radius: 2px;
+    }
+
+    .g-item:nth-child(1) {
+      grid-column: span 8;
+      grid-row: span 2;
+      min-height: 500px;
+    }
+
+    .g-item:nth-child(2) {
+      grid-column: span 4;
+      min-height: 240px;
+    }
+
+    .g-item:nth-child(3) {
+      grid-column: span 4;
+      min-height: 240px;
+    }
+
+    .g-item:nth-child(4) {
+      grid-column: span 4;
+      min-height: 300px;
+    }
+
+    .g-item:nth-child(5) {
+      grid-column: span 4;
+      min-height: 300px;
+    }
+
+    .g-item:nth-child(6) {
+      grid-column: span 4;
+      min-height: 300px;
+    }
+
+    .g-ph {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      color: var(--soil-warm);
+      min-height: inherit;
+      background: linear-gradient(135deg, var(--soil-brown), var(--soil-deep));
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      letter-spacing: 0.2rem;
+      text-transform: uppercase;
+      color: var(--soil-muted);
+      transition: transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+    }
+
+    .g-item:hover .g-ph {
+      transform: scale(1.08);
+      color: var(--soil-gold);
+    }
+
+    .g-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9, 7, 5, 0.6), transparent);
+      opacity: 1;
+      transition: opacity 0.3s;
+    }
+
+    .g-icon {
+      font-size: 2rem;
+      opacity: 0.4;
+      transition: transform 0.8s;
+    }
+
+    .g-item:hover .g-icon {
+      transform: translateY(-5px) scale(1.1);
+      opacity: 0.8;
+    }
+
+    .g-label {
+      opacity: 0.5;
+    }
+
+    .insta-strip {
+      max-width: 1100px;
+      margin: 2.5rem auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      border: 1px solid rgba(245, 234, 216, 0.08);
+      padding: 1.2rem 2rem;
+    }
+
+    .insta-strip span {
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: var(--soil-muted);
+    }
+
+    .insta-handle {
+      color: var(--soil-gold);
+      font-weight: 500;
+    }
+
+    /* FEEL */
+    .feel {
+      padding: 7rem 2rem;
+      background: linear-gradient(to bottom, var(--soil-dark), var(--soil-deep), var(--soil-dark));
+      position: relative;
+      text-align: center;
+    }
+
+    .feel-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .feel-number {
+      font-family: var(--font-display);
+      font-size: 8rem;
+      font-weight: 700;
+      color: rgba(196, 124, 47, 0.08);
+      position: absolute;
+      top: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .feel-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--soil-light);
+      font-weight: 400;
+      line-height: 1.2;
+      position: relative;
+    }
+
+    .feel-heading em {
+      font-style: italic;
+      color: var(--soil-gold);
+    }
+
+    .feel-body {
+      font-family: var(--font-body);
+      font-size: 1.2rem;
+      line-height: 1.9;
+      color: var(--soil-muted);
+      margin-top: 1.5rem;
+      font-style: italic;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 4rem;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .pillar {
+      padding: 2.5rem 2rem;
+      border: 1px solid rgba(245, 234, 216, 0.07);
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+
+    .pillar:hover {
+      border-color: rgba(196, 124, 47, 0.3);
+    }
+
+    .pillar-num {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: rgba(196, 124, 47, 0.12);
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      line-height: 1;
+    }
+
+    .pillar-icon {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .pillar-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--soil-light);
+      margin-bottom: 0.6rem;
+    }
+
+    .pillar-text {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--soil-muted);
+      line-height: 1.7;
+    }
+
+    /* CONTACT */
+    .contact {
+      padding: 8rem 2rem;
+      background: var(--soil-deep);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-glow {
+      position: absolute;
+      top: -10rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196, 124, 47, 0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-left {
+      padding-right: 2rem;
+    }
+
+    .contact-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--soil-light);
+      font-weight: 400;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-heading em {
+      font-style: italic;
+      color: var(--soil-gold);
+      font-family: var(--font-hand);
+    }
+
+    .contact-body {
+      font-family: var(--font-body);
+      font-size: 1.15rem;
+      color: var(--soil-muted);
+      line-height: 1.85;
+    }
+
+    .contact-details {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .contact-item-label {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--soil-amber);
+    }
+
+    .contact-item-value {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      color: var(--soil-cream);
+    }
+
+    .contact-right {
+      position: relative;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--soil-muted);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      background: rgba(245, 234, 216, 0.04);
+      border: 1px solid rgba(245, 234, 216, 0.1);
+      color: var(--soil-cream);
+      padding: 0.9rem 1.2rem;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+      resize: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--soil-amber);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(245, 234, 216, 0.2);
+    }
+
+    .form-submit {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: var(--soil-amber);
+      color: var(--soil-dark);
+      border: none;
+      padding: 1rem 2.5rem;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.3s, transform 0.2s;
+      align-self: flex-start;
+      margin-top: 0.5rem;
+    }
+
+    .form-submit:hover {
+      background: var(--soil-gold);
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 3rem 3rem 2.5rem;
+      border-top: 1px solid rgba(245, 234, 216, 0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--soil-gold);
+      letter-spacing: 0.2em;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--soil-muted);
+    }
+
+    .footer-copy {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      color: var(--soil-warm);
+      opacity: 0.5;
+    }
+
+    /* BREW FINDER */
+    .brew-finder {
+      position: relative;
+      padding: 8rem 2rem;
+      background: linear-gradient(to bottom, var(--soil-dark), #0c0805, var(--soil-dark));
+      overflow: hidden;
+    }
+
+    .brew-finder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, rgba(176, 107, 35, 0.05) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .finder-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      text-align: center;
+    }
+
+    .finder-step {
+      display: none;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .finder-step.active {
+      display: block;
+    }
+
+    .finder-question {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--soil-light);
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 3rem;
+    }
+
+    .finder-question em {
+      font-style: italic;
+      color: var(--soil-gold);
+    }
+
+    .finder-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .finder-option {
+      background: rgba(245, 234, 216, 0.03);
+      border: 1px solid rgba(212, 152, 66, 0.12);
+      padding: 2rem 1.5rem;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .finder-option::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(176, 107, 35, 0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .finder-option:hover {
+      border-color: rgba(212, 152, 66, 0.4);
+      transform: translateY(-4px);
+    }
+
+    .finder-option:hover::before {
+      opacity: 1;
+    }
+
+    .finder-option.selected {
+      border-color: var(--soil-gold);
+      background: rgba(212, 152, 66, 0.08);
+    }
+
+    .finder-option .opt-emoji {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+      display: block;
+      transition: transform 0.3s;
+    }
+
+    .finder-option:hover .opt-emoji {
+      transform: scale(1.2);
+    }
+
+    .finder-option .opt-label {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--soil-cream);
+      font-style: italic;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .finder-option .opt-desc {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--soil-muted);
+    }
+
+    /* Result card */
+    .finder-result {
+      display: none;
+      animation: fadeUp 0.8s ease both;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    .finder-result.active {
+      display: block;
+    }
+
+    .result-card {
+      border: 1px solid rgba(212, 152, 66, 0.2);
+      background: rgba(22, 16, 8, 0.6);
+      backdrop-filter: blur(20px);
+      padding: 3rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(212, 152, 66, 0.06) 0%, transparent 50%);
+      animation: resultGlow 4s ease-in-out infinite;
+    }
+
+    @keyframes resultGlow {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(10%, 10%); }
+    }
+
+    .result-emoji {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .result-name {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-style: italic;
+      color: var(--soil-gold);
+      margin-bottom: 0.5rem;
+      position: relative;
+    }
+
+    .result-desc {
+      font-family: var(--font-body);
+      font-size: 1.15rem;
+      color: var(--soil-muted);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .result-tags {
+      display: flex;
+      gap: 0.6rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .result-tag {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--soil-gold);
+      border: 1px solid rgba(212, 152, 66, 0.2);
+      padding: 0.4rem 1rem;
+    }
+
+    .finder-restart {
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--soil-muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-top: 2rem;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .finder-restart:hover {
+      color: var(--soil-gold);
+    }
+
+    @media (max-width: 768px) {
+      .finder-options {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .about-inner,
+      .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .about-image-float {
+        display: none;
+      }
+
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .g-item:nth-child(1) {
+        grid-column: span 2;
+        min-height: 260px;
+      }
+
+      .g-item:nth-child(2),
+      .g-item:nth-child(3) {
+        grid-column: span 1;
+      }
+
+      .g-item:nth-child(4),
+      .g-item:nth-child(5),
+      .g-item:nth-child(6) {
+        grid-column: span 2;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="nav-logo">SOIL</div>
+    <ul class="nav-links">
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#brew-finder">Find Your Brew</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Visit Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="sunlight"></div>
+    <div class="hero-noise"></div>
+    <div class="steam-container"><canvas id="steamCanvas"></canvas></div>
+
+    <!-- Bulb string SVG -->
+    <svg class="bulb-string" viewBox="0 0 1440 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,80 Q180,140 360,90 Q540,40 720,110 Q900,180 1080,85 Q1260,40 1440,95" fill="none"
+        stroke="rgba(255,255,255,0.15)" stroke-width="1.5" />
+      <g fill="rgba(232,168,74,0.7)">
+        <ellipse cx="200" cy="130" rx="4" ry="7" />
+        <ellipse cx="420" cy="82" rx="4" ry="7" />
+        <ellipse cx="640" cy="118" rx="4" ry="7" />
+        <ellipse cx="860" cy="95" rx="4" ry="7" />
+        <ellipse cx="1080" cy="77" rx="4" ry="7" />
+        <ellipse cx="1280" cy="108" rx="4" ry="7" />
+      </g>
+      <g fill="rgba(232,168,74,0.12)" stroke="rgba(232,168,74,0.3)" stroke-width="0.5">
+        <circle cx="200" cy="142" r="18" />
+        <circle cx="420" cy="94" r="18" />
+        <circle cx="640" cy="130" r="18" />
+        <circle cx="860" cy="107" r="18" />
+        <circle cx="1080" cy="89" r="18" />
+        <circle cx="1280" cy="120" r="18" />
+      </g>
+    </svg>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Your quiet place in a loud world</p>
+      <h1 class="hero-title">
+        SOIL
+        <em>Coffee House</em>
+      </h1>
+      <p class="hero-tagline">Serving Only Incredible Love</p>
+      <div class="hero-cta">
+        <button class="btn-primary"
+          onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Explore Our Soul</button>
+        <button class="btn-outline"
+          onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Find Your Seat</button>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll to Brew</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-bg"></div>
+    <div class="about-inner">
+      <div class="about-left reveal">
+        <div class="year-badge"><span>2018</span><span>Founded</span></div>
+        <div class="about-image-main">
+          <img src="cafe_interior_cozy_1777305917299.png" alt="Soil Coffeehouse Interior" />
+        </div>
+        <div class="about-image-float">
+          <img src="coffee_beans_handcrafted_1777305880365.png" alt="Artisanal Coffee Beans" />
+        </div>
+      </div>
+      <div class="about-right reveal">
+        <p class="section-label">Our Story</p>
+        <h2 class="about-heading">From the <em>earth,</em><br>with every cup</h2>
+        <p class="about-text">Originally opened in 2018 as <strong style="color:var(--soil-cream)">Kaffebase</strong> —
+          a humble space to share our love for coffee — we grew, evolved, and found our roots in the very soil that
+          feeds our craft.</p>
+        <div class="about-quote">"We believe coffee is a bridge between the earth and the soul."</div>
+        <p class="about-text">In 2025, we became Soil — a sanctuary for those who appreciate the slow, the intentional,
+          and the incredible love poured into every brew.</p>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <p><strong>2018</strong> — Kaffebase opens its doors. Coffee, community, love.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <p><strong>2025</strong> — Reborn as Soil Coffeehouse with a full food menu and a deeper soul.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <p><strong>Today</strong> — Serving Only Incredible Love, every single day.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider reveal">
+    <div class="divider-line"></div>
+    <div class="divider-icon">✦</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- FEEL / PILLARS -->
+  <section class="feel">
+    <div class="feel-number">SOIL</div>
+    <div class="feel-inner reveal">
+      <p class="section-label" style="justify-content:center;text-align:center;">What We Believe</p>
+      <h2 class="feel-heading">Coffee is more than a drink.<br><em>It's a feeling.</em></h2>
+      <p class="feel-body">We brew with intention, serve with warmth, and build every cup around one guiding principle —
+        love for what we do and everyone we do it for.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal">
+        <div class="pillar-num">01</div>
+        <div class="pillar-icon">🌱</div>
+        <h3 class="pillar-title">Rooted in Earth</h3>
+        <p class="pillar-text">Every ingredient we use carries the spirit of the soil — natural, honest, and full of
+          life.</p>
+      </div>
+      <div class="pillar reveal" style="transition-delay:0.15s">
+        <div class="pillar-num">02</div>
+        <div class="pillar-icon">☕</div>
+        <h3 class="pillar-title">Crafted with Care</h3>
+        <p class="pillar-text">Our coffee is prepared with precision and patience — because good things never rush.</p>
+      </div>
+      <div class="pillar reveal" style="transition-delay:0.3s">
+        <div class="pillar-num">03</div>
+        <div class="pillar-icon">🤍</div>
+        <h3 class="pillar-title">Served with Love</h3>
+        <p class="pillar-text">S.O.I.L. isn't just our name — it's a promise we keep with every cup, every smile, every
+          visit.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIND YOUR BREW -->
+  <section class="brew-finder" id="brew-finder">
+    <div class="finder-inner reveal">
+      <p class="section-label" style="justify-content:center">Interactive</p>
+
+      <!-- Step 1: Mood -->
+      <div class="finder-step active" id="finderStep1">
+        <h2 class="finder-question">How are you <em>feeling</em> right now?</h2>
+        <div class="finder-options">
+          <div class="finder-option" onclick="selectMood('cozy')">
+            <span class="opt-emoji">🧸</span>
+            <span class="opt-label">Cozy</span>
+            <span class="opt-desc">Warm & comforting</span>
+          </div>
+          <div class="finder-option" onclick="selectMood('bold')">
+            <span class="opt-emoji">⚡</span>
+            <span class="opt-label">Bold</span>
+            <span class="opt-desc">Strong & energizing</span>
+          </div>
+          <div class="finder-option" onclick="selectMood('chill')">
+            <span class="opt-emoji">🌿</span>
+            <span class="opt-label">Chill</span>
+            <span class="opt-desc">Easy & refreshing</span>
+          </div>
+          <div class="finder-option" onclick="selectMood('adventurous')">
+            <span class="opt-emoji">🌍</span>
+            <span class="opt-label">Adventurous</span>
+            <span class="opt-desc">Something new</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Milk -->
+      <div class="finder-step" id="finderStep2">
+        <h2 class="finder-question">How do you take your <em>milk?</em></h2>
+        <div class="finder-options">
+          <div class="finder-option" onclick="selectMilk('black')">
+            <span class="opt-emoji">🖤</span>
+            <span class="opt-label">Black</span>
+            <span class="opt-desc">No milk, pure soul</span>
+          </div>
+          <div class="finder-option" onclick="selectMilk('classic')">
+            <span class="opt-emoji">🥛</span>
+            <span class="opt-label">Classic Milk</span>
+            <span class="opt-desc">Creamy & familiar</span>
+          </div>
+          <div class="finder-option" onclick="selectMilk('oat')">
+            <span class="opt-emoji">🌾</span>
+            <span class="opt-label">Oat Milk</span>
+            <span class="opt-desc">Smooth & earthy</span>
+          </div>
+          <div class="finder-option" onclick="selectMilk('surprise')">
+            <span class="opt-emoji">✨</span>
+            <span class="opt-label">Surprise Me</span>
+            <span class="opt-desc">Dealer's choice</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Sweetness -->
+      <div class="finder-step" id="finderStep3">
+        <h2 class="finder-question">How <em>sweet</em> do you like it?</h2>
+        <div class="finder-options">
+          <div class="finder-option" onclick="selectSweet('none')">
+            <span class="opt-emoji">🚫</span>
+            <span class="opt-label">No Sugar</span>
+            <span class="opt-desc">Just the bean</span>
+          </div>
+          <div class="finder-option" onclick="selectSweet('hint')">
+            <span class="opt-emoji">🍯</span>
+            <span class="opt-label">A Hint</span>
+            <span class="opt-desc">Subtly sweet</span>
+          </div>
+          <div class="finder-option" onclick="selectSweet('sweet')">
+            <span class="opt-emoji">🍫</span>
+            <span class="opt-label">Sweet Tooth</span>
+            <span class="opt-desc">Dessert in a cup</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="finder-result" id="finderResult">
+        <div class="result-card">
+          <div class="result-emoji" id="resultEmoji">☕</div>
+          <div class="result-name" id="resultName">Your Perfect Brew</div>
+          <div class="result-desc" id="resultDesc">We're brewing your recommendation...</div>
+          <div class="result-tags" id="resultTags"></div>
+          <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Order at Soil</button>
+        </div>
+        <button class="finder-restart" onclick="restartFinder()">↻ Try Again</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery" id="gallery">
+    <div class="gallery-header reveal">
+      <p class="section-label" style="justify-content:center">The Atmosphere</p>
+      <h2 class="gallery-heading">Step <em>inside</em></h2>
+      <p class="gallery-sub">Where warm light meets good coffee and better conversations</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="g-item">
+        <div class="g-ph">
+          <div class="g-icon">🚪</div>
+          <span class="g-label">The Entrance</span>
+        </div>
+      </div>
+      <div class="g-item">
+        <div class="g-ph">
+          <div class="g-icon">☕</div>
+          <span class="g-label">Pour Over Bar</span>
+        </div>
+      </div>
+      <div class="g-item">
+        <div class="g-ph">
+          <div class="g-icon">🌿</div>
+          <span class="g-label">Indoor Greens</span>
+        </div>
+      </div>
+      <div class="g-item">
+        <div class="g-ph">
+          <div class="g-icon">🍽️</div>
+          <span class="g-label">Food Menu</span>
+        </div>
+      </div>
+      <div class="g-item">
+        <div class="g-ph">
+          <div class="g-icon">💡</div>
+          <span class="g-label">Evening Lights</span>
+        </div>
+      </div>
+      <div class="g-item">
+        <div class="g-ph">
+          <div class="g-icon">🪑</div>
+          <span class="g-label">Cozy Corners</span>
+        </div>
+      </div>
+    </div>
+    <div class="insta-strip reveal">
+      <span>Follow our moments on Instagram</span>
+      <span class="insta-handle">@soilcoffeehouse</span>
+      <span style="color:var(--soil-amber)">→</span>
+    </div>
+  </section>
+
+  <div class="divider reveal">
+    <div class="divider-line"></div>
+    <div class="divider-icon">✦</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-glow"></div>
+    <div class="contact-inner">
+      <div class="contact-left reveal">
+        <p class="section-label">Find Us</p>
+        <h2 class="contact-heading">Come as you are.<br><em>Leave with love.</em></h2>
+        <p class="contact-body">Soil is more than a café — it's a place to breathe, connect, and feel at home. We'd love
+          to have you.</p>
+        <div class="contact-details">
+          <div class="contact-item">
+            <span class="contact-item-label">Address</span>
+            <span class="contact-item-value">Your address here</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-label">Hours</span>
+            <span class="contact-item-value">Mon–Sun · 8:00 AM – 10:00 PM</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-label">Phone</span>
+            <span class="contact-item-value">+91 XXXXX XXXXX</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-label">Instagram</span>
+            <span class="contact-item-value">@soilcoffeehouse</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-right reveal" style="transition-delay:0.2s">
+        <div class="contact-form">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="John Doe" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="hello@email.com" />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="4" placeholder="We'd love to hear from you..."></textarea>
+          </div>
+          <button class="form-submit">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <div class="footer-logo">SOIL</div>
+      <div class="footer-tagline">Serving Only Incredible Love</div>
+    </div>
+    <div class="footer-copy">© 2025 Soil Coffeehouse. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // Reveal on Scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Steam Animation — Wispy Tendrils
+    const canvas = document.getElementById('steamCanvas');
+    const ctx = canvas.getContext('2d');
+    let w, h;
+    const tendrils = [];
+    const TENDRIL_COUNT = 5;
+    let time = 0;
+
+    function initSteam() {
+      const container = canvas.parentElement;
+      w = canvas.width = container.offsetWidth * 2;
+      h = canvas.height = container.offsetHeight * 2;
+      canvas.style.width = container.offsetWidth + 'px';
+      canvas.style.height = container.offsetHeight + 'px';
+      tendrils.length = 0;
+      for (let i = 0; i < TENDRIL_COUNT; i++) {
+        tendrils.push({
+          x: w * 0.35 + Math.random() * w * 0.3,
+          speed: 0.3 + Math.random() * 0.5,
+          amplitude: 15 + Math.random() * 25,
+          frequency: 0.008 + Math.random() * 0.006,
+          phase: Math.random() * Math.PI * 2,
+          width: 30 + Math.random() * 50,
+          opacity: 0.02 + Math.random() * 0.04,
+          drift: (Math.random() - 0.5) * 0.3
+        });
+      }
+    }
+
+    function drawTendril(t) {
+      ctx.beginPath();
+      const segments = 60;
+      const startY = h;
+      const endY = h * 0.05;
+      for (let i = 0; i <= segments; i++) {
+        const progress = i / segments;
+        const y = startY - progress * (startY - endY);
+        const sway = Math.sin(progress * Math.PI * 3 + time * t.frequency * 60 + t.phase) * t.amplitude * progress;
+        const drift = t.drift * progress * 100;
+        const x = t.x + sway + drift + Math.sin(time * 0.5 + t.phase) * 10;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+
+      const fadeGrad = ctx.createLinearGradient(0, startY, 0, endY);
+      fadeGrad.addColorStop(0, `rgba(212, 170, 110, ${t.opacity * 1.5})`);
+      fadeGrad.addColorStop(0.3, `rgba(255, 240, 220, ${t.opacity})`);
+      fadeGrad.addColorStop(0.7, `rgba(255, 255, 255, ${t.opacity * 0.5})`);
+      fadeGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+      ctx.strokeStyle = fadeGrad;
+      ctx.lineWidth = t.width * (0.8 + Math.sin(time * 0.3 + t.phase) * 0.2);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.filter = `blur(${12 + Math.sin(time + t.phase) * 4}px)`;
+      ctx.stroke();
+      ctx.filter = 'none';
+    }
+
+    function animateSteam() {
+      ctx.clearRect(0, 0, w, h);
+      time += 0.012;
+      tendrils.forEach(t => drawTendril(t));
+      requestAnimationFrame(animateSteam);
+    }
+
+    window.addEventListener('resize', initSteam);
+    initSteam();
+    animateSteam();
+
+    // Find Your Brew — Interactive Coffee Recommender
+    let userMood = '', userMilk = '', userSweet = '';
+
+    const brews = {
+      'cozy-black-none': { name: 'The Monk', emoji: '🧘', desc: 'A single-origin black pour-over. No distractions — just you and the bean. Quiet. Warm. Perfect.', tags: ['Pour Over', 'Single Origin', 'No Sugar'] },
+      'cozy-black-hint': { name: 'Honey Ritual', emoji: '🍯', desc: 'Black coffee kissed with raw honey. It\'s like a warm hug from someone who gets you.', tags: ['Black Coffee', 'Raw Honey', 'Comfort'] },
+      'cozy-black-sweet': { name: 'Mocha Blanket', emoji: '🍫', desc: 'Rich dark chocolate folded into espresso. Sweetness that feels like wrapping yourself in velvet.', tags: ['Mocha', 'Dark Chocolate', 'Indulgent'] },
+      'cozy-classic-none': { name: 'The Classic', emoji: '☕', desc: 'A perfectly pulled espresso with steamed milk. Nothing fancy. Everything right.', tags: ['Latte', 'Classic', 'No Sugar'] },
+      'cozy-classic-hint': { name: 'Vanilla Dawn', emoji: '🌅', desc: 'Steamed milk, espresso, and real vanilla. Like the first light of a slow morning.', tags: ['Vanilla Latte', 'Gentle', 'Aromatic'] },
+      'cozy-classic-sweet': { name: 'Caramel Cloud', emoji: '☁️', desc: 'Rich caramel, frothy milk, and espresso. A dessert disguised as a drink.', tags: ['Caramel Latte', 'Sweet', 'Creamy'] },
+      'cozy-oat-none': { name: 'Earth & Oat', emoji: '🌾', desc: 'Oat milk flat white — creamy, earthy, and grounding. The Soil signature.', tags: ['Flat White', 'Oat Milk', 'Earthy'] },
+      'cozy-oat-hint': { name: 'Golden Hour', emoji: '✨', desc: 'Oat milk latte with a whisper of maple. Warm light in a cup.', tags: ['Oat Latte', 'Maple', 'Gentle'] },
+      'cozy-oat-sweet': { name: 'Cinnamon Dream', emoji: '🧁', desc: 'Oat milk, espresso, cinnamon, and brown sugar. Like autumn wrapped in ceramic.', tags: ['Oat Latte', 'Cinnamon', 'Brown Sugar'] },
+      'bold-black-none': { name: 'The Awakening', emoji: '⚡', desc: 'Double-shot ristretto. Concentrated. Intense. No room for weakness.', tags: ['Ristretto', 'Double Shot', 'Intense'] },
+      'bold-black-hint': { name: 'Espresso Noir', emoji: '🖤', desc: 'Double espresso with a twist of raw sugar. Power with just a touch of warmth.', tags: ['Double Espresso', 'Raw Sugar', 'Bold'] },
+      'bold-black-sweet': { name: 'Affogato Storm', emoji: '🍦', desc: 'Hot espresso drowning cold gelato. A controlled chaos of temperature and flavor.', tags: ['Affogato', 'Gelato', 'Explosive'] },
+      'bold-classic-none': { name: 'The Cortado', emoji: '🥃', desc: 'Equal parts espresso and steamed milk. Balanced strength. No games.', tags: ['Cortado', 'Balanced', 'Strong'] },
+      'bold-classic-hint': { name: 'Hazelnut Edge', emoji: '🌰', desc: 'Cortado with hazelnut syrup. Strength meets soul.', tags: ['Cortado', 'Hazelnut', 'Nuanced'] },
+      'bold-classic-sweet': { name: 'Brûlée Express', emoji: '🔥', desc: 'Espresso, steamed milk, and torched brown sugar on top. Bold meets beautiful.', tags: ['Brûlée Latte', 'Torched', 'Decadent'] },
+      'bold-oat-none': { name: 'Oat Punch', emoji: '💪', desc: 'Triple-shot oat flat white. Smooth on the tongue, strong on the soul.', tags: ['Triple Shot', 'Oat Flat White', 'Power'] },
+      'bold-oat-hint': { name: 'Dark Forest', emoji: '🌲', desc: 'Oat milk, dark espresso, touch of cocoa. Deep. Mysterious. Addictive.', tags: ['Oat Mocha', 'Dark Cocoa', 'Earthy'] },
+      'bold-oat-sweet': { name: 'Salted Rebel', emoji: '🧂', desc: 'Oat milk, espresso, salted caramel. Breaks rules. Tastes legendary.', tags: ['Salted Caramel', 'Oat', 'Rebel'] },
+      'chill-black-none': { name: 'Cold Clarity', emoji: '🧊', desc: 'Slow-drip cold brew over ice. Clean. Crisp. Crystal clear thinking.', tags: ['Cold Brew', 'Iced', 'Minimalist'] },
+      'chill-black-hint': { name: 'Citrus Cold Brew', emoji: '🍊', desc: 'Cold brew with a splash of orange peel. Unexpected. Refreshing. Unforgettable.', tags: ['Cold Brew', 'Orange Peel', 'Fresh'] },
+      'chill-black-sweet': { name: 'Tonic Espresso', emoji: '🫧', desc: 'Espresso meets sparkling tonic over ice. Fizzy, sweet, and dangerously drinkable.', tags: ['Espresso Tonic', 'Sparkling', 'Sweet'] },
+      'chill-classic-none': { name: 'Iced Americano', emoji: '🏔️', desc: 'Espresso, water, ice. Simple as a mountain stream, refreshing as a breeze.', tags: ['Iced', 'Americano', 'Clean'] },
+      'chill-classic-hint': { name: 'Lavender Chill', emoji: '💜', desc: 'Iced latte with French lavender. Calm in a glass.', tags: ['Iced Latte', 'Lavender', 'Floral'] },
+      'chill-classic-sweet': { name: 'Vietnamese Dream', emoji: '🇻🇳', desc: 'Condensed milk, strong coffee, ice. Sweet nostalgia in every sip.', tags: ['Vietnamese Coffee', 'Condensed Milk', 'Iced'] },
+      'chill-oat-none': { name: 'Oat on Ice', emoji: '🧋', desc: 'Cold oat milk flat white. Smooth as a lazy Sunday afternoon.', tags: ['Iced Flat White', 'Oat', 'Smooth'] },
+      'chill-oat-hint': { name: 'Matcha Soil', emoji: '🍵', desc: 'Ceremonial matcha with oat milk over ice. Zen mode activated.', tags: ['Matcha', 'Oat', 'Iced'] },
+      'chill-oat-sweet': { name: 'Brown Sugar Boba', emoji: '🧋', desc: 'Oat milk, espresso, brown sugar, and tapioca. A treat and a drink in one.', tags: ['Boba', 'Brown Sugar', 'Oat'] },
+      'adventurous-black-none': { name: 'The Wildcard', emoji: '🃏', desc: 'Our barista picks the bean, the method, and the moment. Trust the process.', tags: ['Chef\'s Choice', 'Mystery', 'Black'] },
+      'adventurous-black-hint': { name: 'Rose Espresso', emoji: '🌹', desc: 'Single-shot espresso with rosewater. Floral. Unexpected. Unforgettable.', tags: ['Rose', 'Espresso', 'Exotic'] },
+      'adventurous-black-sweet': { name: 'Cardamom Kiss', emoji: '💋', desc: 'Turkish-style coffee with cardamom and date sugar. Ancient flavors, modern love.', tags: ['Turkish', 'Cardamom', 'Date Sugar'] },
+      'adventurous-classic-none': { name: 'Coconut Cortado', emoji: '🥥', desc: 'Espresso with coconut cream. Tropical meets classic. You didn\'t see it coming.', tags: ['Coconut', 'Cortado', 'Tropical'] },
+      'adventurous-classic-hint': { name: 'Turmeric Latte', emoji: '🌞', desc: 'Golden milk meets espresso. Anti-inflammatory, anti-boring.', tags: ['Turmeric', 'Golden', 'Spiced'] },
+      'adventurous-classic-sweet': { name: 'Pistachio Noir', emoji: '💚', desc: 'Pistachio cream, espresso, and a sprinkle of crushed nuts. Pure luxury.', tags: ['Pistachio', 'Cream', 'Luxe'] },
+      'adventurous-oat-none': { name: 'Charcoal Latte', emoji: '🌑', desc: 'Activated charcoal and oat milk espresso. Looks like the void. Tastes like art.', tags: ['Charcoal', 'Oat', 'Instagram'] },
+      'adventurous-oat-hint': { name: 'Sage & Oat', emoji: '🌿', desc: 'Oat latte with muddled sage. Herbal. Grounding. Completely unexpected.', tags: ['Sage', 'Herbal', 'Oat'] },
+      'adventurous-oat-sweet': { name: 'S\'mores Latte', emoji: '🏕️', desc: 'Oat milk, espresso, marshmallow, graham cracker crumble. Campfire in a cup.', tags: ['S\'mores', 'Marshmallow', 'Fun'] },
+    };
+
+    const fallback = { name: 'The Soil Special', emoji: '🌱', desc: 'Our barista\'s favorite pick of the day. Always made with love, always a surprise.', tags: ['Chef\'s Choice', 'Seasonal', 'Love'] };
+
+    function selectMood(mood) {
+      userMood = mood;
+      document.getElementById('finderStep1').classList.remove('active');
+      document.getElementById('finderStep2').classList.add('active');
+    }
+
+    function selectMilk(milk) {
+      userMilk = milk;
+      document.getElementById('finderStep2').classList.remove('active');
+      document.getElementById('finderStep3').classList.add('active');
+    }
+
+    function selectSweet(sweet) {
+      userSweet = sweet;
+      document.getElementById('finderStep3').classList.remove('active');
+      showResult();
+    }
+
+    function showResult() {
+      const key = `${userMood}-${userMilk}-${userSweet}`;
+      const brew = brews[key] || fallback;
+      document.getElementById('resultEmoji').textContent = brew.emoji;
+      document.getElementById('resultName').textContent = brew.name;
+      document.getElementById('resultDesc').textContent = brew.desc;
+      document.getElementById('resultTags').innerHTML = brew.tags.map(t => `<span class="result-tag">${t}</span>`).join('');
+      document.getElementById('finderResult').classList.add('active');
+    }
+
+    function restartFinder() {
+      userMood = ''; userMilk = ''; userSweet = '';
+      document.getElementById('finderResult').classList.remove('active');
+      document.getElementById('finderStep1').classList.add('active');
+    }
+  </script>
+</body>
+
+</html>
