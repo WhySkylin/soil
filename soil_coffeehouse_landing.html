@@ -660,114 +660,106 @@
       font-weight: 500;
     }
 
-    /* FEEL */
-    .feel {
-      padding: 7rem 2rem;
-      background: linear-gradient(to bottom, var(--soil-dark), var(--soil-deep), var(--soil-dark));
+    /* FEEL / PILLARS - Horizontal Scroll Rebuild */
+    .feel-wrapper {
+      height: 300vh; /* Creates scroll volume to drive the animation */
       position: relative;
-      text-align: center;
     }
 
-    .feel-inner {
-      max-width: 700px;
-      margin: 0 auto;
+    .feel-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background: #090705;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
-    .feel-number {
-      font-family: var(--font-display);
-      font-size: 8rem;
-      font-weight: 700;
-      color: rgba(196, 124, 47, 0.08);
+    .feel-bg-overlay {
       position: absolute;
-      top: 3rem;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
-      white-space: nowrap;
+      inset: 0;
+      background: url('cafe_interior_cozy_1777305917299.png') no-repeat center center/cover;
+      opacity: 0.08;
+      z-index: 0;
     }
 
-    .feel-heading {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      color: var(--soil-light);
-      font-weight: 400;
-      line-height: 1.2;
+    .feel-content {
       position: relative;
+      z-index: 2;
+      width: 100%;
     }
 
-    .feel-heading em {
-      font-style: italic;
-      color: var(--soil-gold);
+    .feel-header {
+      text-align: center;
+      margin-bottom: 2rem;
     }
 
-    .feel-body {
-      font-family: var(--font-body);
-      font-size: 1.2rem;
-      line-height: 1.9;
-      color: var(--soil-muted);
-      margin-top: 1.5rem;
-      font-style: italic;
+    .feel-track-container {
+      width: 100%;
+      padding: 0 10vw;
     }
 
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1.5rem;
-      margin-top: 4rem;
-      max-width: 1100px;
-      margin-left: auto;
-      margin-right: auto;
+    .pillars-track {
+      display: flex;
+      gap: 10vw;
+      width: fit-content;
+      transform: translateX(0);
+      will-change: transform;
+      padding: 2rem 0;
     }
 
     .pillar {
-      padding: 2.5rem 2rem;
-      border: 1px solid rgba(245, 234, 216, 0.07);
+      width: 80vw;
+      max-width: 600px;
+      flex-shrink: 0;
+      padding: 4rem 3.5rem;
+      background: rgba(245, 234, 216, 0.02);
+      border: 1px solid rgba(212, 152, 66, 0.1);
+      backdrop-filter: blur(10px);
       text-align: left;
       position: relative;
-      overflow: hidden;
-      transition: border-color 0.3s;
-    }
-
-    .pillar:hover {
-      border-color: rgba(196, 124, 47, 0.3);
+      transition: border-color 0.4s, background 0.4s;
     }
 
     .pillar-num {
       font-family: var(--font-display);
-      font-size: 3.5rem;
+      font-size: 6rem;
       font-weight: 700;
-      color: rgba(196, 124, 47, 0.12);
+      color: rgba(212, 152, 66, 0.05);
       position: absolute;
-      top: 1rem;
-      right: 1.2rem;
+      top: -1rem;
+      right: 2rem;
       line-height: 1;
     }
 
     .pillar-icon {
-      font-size: 1.5rem;
-      margin-bottom: 1rem;
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      display: block;
     }
 
     .pillar-title {
       font-family: var(--font-display);
-      font-size: 1.3rem;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
       color: var(--soil-light);
-      margin-bottom: 0.6rem;
+      margin-bottom: 1rem;
+      font-style: italic;
     }
 
     .pillar-text {
       font-family: var(--font-body);
-      font-size: 1rem;
+      font-size: 1.2rem;
       color: var(--soil-muted);
-      line-height: 1.7;
+      line-height: 1.8;
+      max-width: 480px;
     }
 
-    /* CONTACT */
-    .contact {
-      padding: 8rem 2rem;
-      background: var(--soil-deep);
-      position: relative;
-      overflow: hidden;
+    .pillar:hover {
+      border-color: var(--soil-gold);
+      background: rgba(212, 152, 66, 0.04);
     }
 
     .contact-glow {
@@ -1004,10 +996,32 @@
       border: 1px solid rgba(212, 152, 66, 0.12);
       padding: 2rem 1.5rem;
       cursor: pointer;
-      transition: all 0.4s ease;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       text-align: center;
       position: relative;
       overflow: hidden;
+    }
+
+    .finder-option:active {
+      transform: scale(0.92);
+    }
+
+    .finder-option.popping {
+      animation: popEffect 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    }
+
+    @keyframes popEffect {
+      0% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.1);
+      }
+
+      100% {
+        transform: scale(1);
+      }
     }
 
     .finder-option::before {
@@ -1093,8 +1107,15 @@
     }
 
     @keyframes resultGlow {
-      0%, 100% { transform: translate(0, 0); }
-      50% { transform: translate(10%, 10%); }
+
+      0%,
+      100% {
+        transform: translate(0, 0);
+      }
+
+      50% {
+        transform: translate(10%, 10%);
+      }
     }
 
     .result-emoji {
@@ -1336,35 +1357,47 @@
     <div class="divider-line"></div>
   </div>
 
-  <!-- FEEL / PILLARS -->
-  <section class="feel">
-    <div class="feel-number">SOIL</div>
-    <div class="feel-inner reveal">
-      <p class="section-label" style="justify-content:center;text-align:center;">What We Believe</p>
-      <h2 class="feel-heading">Coffee is more than a drink.<br><em>It's a feeling.</em></h2>
-      <p class="feel-body">We brew with intention, serve with warmth, and build every cup around one guiding principle —
-        love for what we do and everyone we do it for.</p>
-    </div>
-    <div class="pillars">
-      <div class="pillar reveal">
-        <div class="pillar-num">01</div>
-        <div class="pillar-icon">🌱</div>
-        <h3 class="pillar-title">Rooted in Earth</h3>
-        <p class="pillar-text">Every ingredient we use carries the spirit of the soil — natural, honest, and full of
-          life.</p>
-      </div>
-      <div class="pillar reveal" style="transition-delay:0.15s">
-        <div class="pillar-num">02</div>
-        <div class="pillar-icon">☕</div>
-        <h3 class="pillar-title">Crafted with Care</h3>
-        <p class="pillar-text">Our coffee is prepared with precision and patience — because good things never rush.</p>
-      </div>
-      <div class="pillar reveal" style="transition-delay:0.3s">
-        <div class="pillar-num">03</div>
-        <div class="pillar-icon">🤍</div>
-        <h3 class="pillar-title">Served with Love</h3>
-        <p class="pillar-text">S.O.I.L. isn't just our name — it's a promise we keep with every cup, every smile, every
-          visit.</p>
+  <!-- FEEL / PILLARS (Horizontal Scroll) -->
+  <section class="feel-wrapper" id="feel-anchor">
+    <div class="feel-sticky">
+      <div class="feel-bg-overlay"></div>
+      
+      <div class="feel-content">
+        <div class="feel-header reveal">
+          <p class="section-label" style="justify-content:center">What We Believe</p>
+          <h2 class="feel-heading">Coffee is more than a drink.<br><em>It's a feeling.</em></h2>
+        </div>
+
+        <div class="feel-track-container">
+          <div class="pillars-track" id="pillarsTrack">
+            <!-- Card 1 -->
+            <div class="pillar">
+              <div class="pillar-num">01</div>
+              <span class="pillar-icon">🌱</span>
+              <h3 class="pillar-title">Rooted in Earth</h3>
+              <p class="pillar-text">Every ingredient we use carries the spirit of the soil — natural, honest, and full of life.</p>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="pillar">
+              <div class="pillar-num">02</div>
+              <span class="pillar-icon">☕</span>
+              <h3 class="pillar-title">Crafted with Care</h3>
+              <p class="pillar-text">Our coffee is prepared with precision and patience — because good things never rush.</p>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="pillar">
+              <div class="pillar-num">03</div>
+              <span class="pillar-icon">🤍</span>
+              <h3 class="pillar-title">Served with Love</h3>
+              <p class="pillar-text">S.O.I.L. isn't just our name — it's a promise we keep with every cup, every smile, and every visit.</p>
+            </div>
+            
+            <!-- End Filler (keeps last card centered) -->
+            <div style="width: 20vw; flex-shrink:0"></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1457,7 +1490,8 @@
           <div class="result-name" id="resultName">Your Perfect Brew</div>
           <div class="result-desc" id="resultDesc">We're brewing your recommendation...</div>
           <div class="result-tags" id="resultTags"></div>
-          <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Order at Soil</button>
+          <button class="btn-primary"
+            onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Order at Soil</button>
         </div>
         <button class="finder-restart" onclick="restartFinder()">↻ Try Again</button>
       </div>
@@ -1733,6 +1767,25 @@
       document.getElementById('finderResult').classList.remove('active');
       document.getElementById('finderStep1').classList.add('active');
     }
+
+    // Horizontal Scroll Logic for Pillars
+    const feelWrapper = document.querySelector('.feel-wrapper');
+    const pillarsTrack = document.getElementById('pillarsTrack');
+
+    window.addEventListener('scroll', () => {
+      if (!feelWrapper || !pillarsTrack) return;
+      
+      const rect = feelWrapper.getBoundingClientRect();
+      const scrollDist = feelWrapper.offsetHeight - window.innerHeight;
+      const progress = Math.max(0, Math.min(1, -rect.top / scrollDist));
+      
+      // Calculate max horizontal travel
+      const trackWidth = pillarsTrack.scrollWidth;
+      const viewWidth = window.innerWidth;
+      const maxTranslate = trackWidth - (viewWidth * 0.4); // Adjust for centering
+      
+      pillarsTrack.style.transform = `translateX(${-progress * maxTranslate}px)`;
+    });
   </script>
 </body>
 
